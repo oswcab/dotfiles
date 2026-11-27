@@ -1,12 +1,14 @@
 [user]
   name = Hector Oswaldo Caballero
-  email = 
-  username = oswcab
+  email = hcaballe@redhat.com
+  username = hcaballe
 [core]
+  autocrlf = input
   editor = nvim
-  whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
   excludesfile = ~/.gitignore
   pager = delta
+  ; pager = diffnav
+  whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
 [color]
   ui = auto
 [color "branch"]
@@ -24,13 +26,15 @@
   changed = yellow
   untracked = red
 [diff]
-  tool = vimdiff
+  tool = diffnav
   colorMoved = default
 [delta]
   dark = true
-  ; side-by-side = true
+  side-by-side = true
   line-numbers = true
   navigate = true
+[interactive]
+    diffFilter = delta --color-only
 [alias]
   a = add
   aa = add --all
@@ -40,6 +44,7 @@
   bra = branch -a
   brd = branch -D
   brm = branch -m
+  brg = branch --merged
   ca = commit --amend -v
   cm = commit -v
   cne = commit --amend --no-edit
@@ -55,9 +60,9 @@
   l = log
   lod = log --graph --decorate
   lol = log --oneline
-  pl = pull
+  pl = pull --prune
   ps = push
-  psd = push --force --delete origin
+  psd = push --force --delete
   psf = push --force
   psu = push --set-upstream
   rb = rebase
@@ -67,12 +72,22 @@
   rh = reset --hard
   rs = reset
   rt = remote
-  sf = show --pretty="" --name-only
   sh = stash
+  sha = stask --apply
+  shl = stash --list
+  shd = stash --drop
   smu = submodule update
   smuf = submodule update --force
   st = status
   sw = show
+  swf = show --pretty="" --name-only
+  sws = show --name-status --pretty=
 [protocol]
   version = 2
-
+[safe]
+	directory = /home/hcaballe
+[init]
+	setdefaultBranch = main
+[credential "https://gitlab.cee.redhat.com"]
+	helper = 
+	helper = !/usr/bin/glab auth git-credential
